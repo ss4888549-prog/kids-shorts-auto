@@ -1,0 +1,3 @@
+# Add only videos you have permission to edit and publish.
+# Use one licensed, direct-download MP4 URL per line.
+# Keep this file empty until you have an approved source.
