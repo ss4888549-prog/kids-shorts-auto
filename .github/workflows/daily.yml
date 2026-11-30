@@ -1,0 +1,23 @@
+
+name: Kids Shorts Daily Check
+
+on:
+  schedule:
+    - cron: "30 4 * * *"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get repository files
+        uses: actions/checkout@v4
+
+      - name: Check licensed video sources
+        run: |
+          if [ -f video_sources.txt ] && grep -qEv '^[[:space:]]*(#|$)' video_sources.txt; then
+            echo "Licensed video sources found."
+          else
+            echo "No licensed video sources added yet."
+            echo "Waiting for approved video sources."
+          fi
